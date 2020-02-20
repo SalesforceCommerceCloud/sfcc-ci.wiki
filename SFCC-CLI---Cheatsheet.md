@@ -1,0 +1,242 @@
+# SFCC CLI - Cheatsheet
+
+This document provides useful example commands for the Commerce Cloud CLI. The CLI can be downloaded from https://github.com/SalesforceCommerceCloud/sfcc-ci.
+
+Steps to get access to this Github repo are described at https://xchange.demandware.com/docs/DOC-48237.
+
+Steps for installation see [Installation Instructions](https://github.com/SalesforceCommerceCloud/sfcc-ci#installation-instructions).
+
+## Working with B2C On-Demand Developer Sandboxes
+
+### Create a New Sandbox
+
+```
+$ sfcc-ci sandbox:create --realm <tenant> --sync
+```
+
+* `<tenant>` is the customer specific tenant identifier (aka realm)
+
+### Grant a User access to a sandbox
+
+```
+$ sfcc-ci role:grant --login <user> --role bm-admin --scope <tenant>_<sbx>
+$ sfcc-ci role:grant --login <user> --role logcenter-user --scope <tenant>_<sbx>
+$ sfcc-ci role:grant --login <user> --role ocapi-explorer-debug-user --scope <tenant>_<sbx>
+```
+
+* `<user>` is the Account Manager user to grant access
+* `<tenant>` is the customer specific tenant identifier (aka realm)
+
+### Find the most recently created Sandbox
+
+```
+$ sfcc-ci sandbox:list --json | jq '. | max_by(.createdAt)
+```
+
+### Restart a Sandbox
+
+```
+$ sfcc-ci sandbox:restart --sandbox <sandbox>
+```
+
+### Get number of unused sandboxes
+
+```
+$ sfcc-ci sandbox:realm:list --realm <tenant> --json | jq '.configuration.sandbox.totalNumberOfSandboxes - .usage.activeSandboxes'
+```
+
+## Working with Code
+
+### Get active code version from an instance
+
+```
+$ sfcc-ci code:list -i <instance> --json | jq '.data[] | select(.active) | .id' -r
+```
+
+* <instance> is the B2C Commerce instance
+
+### Package and Deploy Code
+
+Assuming, you are in the project root, run:
+
+```
+# Package locally
+$ mkdir -p tmp/code
+$ cp -R cartridges/* tmp/code
+$ cd tmp
+$ zip -r -q code.zip code
+$ rm -r code
+# Deploy to instance
+$ sfcc-ci code:deploy tmp/code.zip -i <instance>
+$ sfcc-ci code:activate code -i <instance>
+```
+
+## Working with Jobs
+
+### Run a Job and Wait for it to finish
+
+```
+$ sfcc-ci job:run <job> --instance <instance> --sync --json | jq '.execution_status' -r
+```
+
+* `<job>` is the job to run
+* `<instance>` is the B2C Commerce instance
+
+## Working with Users
+
+The commands below require special permission in Account Manager. Your user has to have role account-admin in order to run the commands.
+
+### Create a New User
+
+To create a new user in Account Manager for your org run:
+
+```
+$ sfcc-ci user:create --org <org> --login <email> --user '{"firstName":"<firstName>", "lastName":"<lastName>", "roles": ["xchange-user","doc-user"]}'
+```
+
+* `<org>` is the org in Account Manager the new user is created in
+* `<email>` is the email address of the new user
+* `<firstName>` is the first name of the new user
+* `<lastName>` is the last name of the new user
+
+### Get User Details
+
+To get details of an Account Manager user run:
+
+```
+$ sfcc-ci user:list --login <email>
+```
+
+* `<email>` is the email address of the user
+
+### Batch User Creation
+
+For batch user creation and assuming you have all users in a text file new_users.txt with email address, first name, last name (lines separated by \n and fields separated by \t) 
+
+e.g.
+```
+john.doe@org.com    John    Doe
+jane.doe@org.com    Jane    Doe
+```
+run:
+
+```
+$ cat new_users.txt | while read email first last ; do sfcc-ci user:create --org <org> --login $email --user '{"firstName": "'$first'", "lastName": "'$last'"}' ; done
+```
+
+### Local User Details
+
+To get details of the local user on a B2C Commerce instance run:
+
+`$ sfcc-ci user:list --instance my-instance.demandware.net --login <login>`
+
+* `<login>` is the login name of the user
+
+### Local User Creation
+
+To create a new local user on a B2C Commerce instance run:
+
+```
+$ sfcc-ci user:create --instance my-instance.demandware.net --login <login> --user '{"email":"<email>", "first_name":"<first>", "last_name":"<last>", "roles": ["<role>"]}'
+```
+
+* `<login>` is the login name of the new user
+* `<email>` is the email address of the new user
+* `<first>` is the first name of the new user
+* `<last>` is the last name of the new user
+* `<role>` is a single role to grant to the user
+
+To create a new local user on a B2C Commerce instance who uses Account Manager to authenticate run:
+
+```
+$ sfcc-ci user:create --instance my-instance.demandware.net --login <email> --user '{"external_id":"<user_id>"}'
+```
+
+* <email> is the email address (user name) of the user in Account Manager
+* <user_id> is the id of the user in Account Manager
+
+### Roles Assignment
+
+To grant a role to an Account Manager user run:
+
+```
+$ sfcc-ci role:grant --login me@org --role doc-user
+```
+
+To grant a role with a specific scope to an Account Manager user run:
+
+```
+$ sfcc-ci role:grant --login me@org --role bm-user --scope zzzz_stg
+```
+
+To revoke a role with a specific scope from an Account Manager user run:
+
+```
+$ sfcc-ci role:revoke --login me@org --role bm-user --scope zzzz_stg
+```
+
+To revoke a role completely from an Account Manager user run:
+
+```
+$ sfcc-ci role:revoke --login me@org --role bm-admin
+```
+
+### Advanced QueryIng & Reporting
+
+To batch report the number of Business Manager users on a B2C Commerce instance run:
+
+```
+$ echo 'my-instance1.demandware.net
+my-instance2.demandware.net
+my-instance3.demandware.net' | while read i ; do echo $i" : "`sfcc-ci user:list --instance $i --query '{"term_query":{"fields":["external_id"],"operator":"is_null"}}' --json | jq '.total'`; done
+```
+
+Extract list of Business Manager users from a B2C instance into CSV:
+
+```
+$ sfcc-ci user:list --instance my-instance.demandware.net --json | jq '.hits' | jq -r '. | (map(keys) | add | unique | sort) as $cols | map(. as $row | $cols | map($row[.]|tostring)) as $rows | $cols, $rows[] | @csv'
+```
+
+Query the number of Business Manager users on a B2C Commerce instance (who are not linked into Account Manager), run:
+
+```
+$ sfcc-ci user:list --instance my-instance.demandware.net --query '{"term_query":{"fields":["external_id"],"operator":"is_null"}}' --json | jq '.total'
+```
+
+Check if user(s) have an Account Manager user profile:
+
+```
+$ echo 'user1@org
+user2@org' | while read i ; do echo $i": "`sfcc-ci user:list --login $i --json | jq '.id' -r`; done
+```
+
+Query local users who are enabled and not linked to Account Manager:
+
+```
+$ sfcc-ci user:list --instance my-instance.demandware.net --query '{"bool_query":{"must":[{"term_query":{"fields":["external_id"],"operator":"is_null"}},{"term_query":{"fields":["disabled"],"operator":"is","values":["false"]}}]}}'
+```
+
+Query unique email hosts from all Account Manager users
+
+```
+$ sfcc-ci user:list --json -c 2500 | jq '.content[].mail' -r | awk -F\@ '{print $2}' | sort | uniq
+```
+
+Query duplicate email aliases from all Account Manager users
+
+```
+$ sfcc-ci user:list --json -c 2500 | jq '.content[].mail' -r | awk -F\@ '{print $1}' | sort --ignore-case | uniq -i -c | sort -r | grep -v '  1'
+```
+
+Finding all users with Business Manager Administrator role on a B2C Commerce instance <realm>_<env>:
+
+```
+$ sfcc-ci user:list --json -c 2500 | jq '[ .content[] | select(.roleTenantFilterMap["ECOM_ADMIN"] | contains("<realm>_<env>")) ]'
+```
+
+List users with only their email and user state:
+
+```
+$ sfcc-ci user:list --json | jq '[ .content[] | with_entries(select([.key] | inside(["mail","userState"]))) ]‘
+```
+
