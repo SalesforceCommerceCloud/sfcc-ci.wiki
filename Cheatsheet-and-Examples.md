@@ -55,7 +55,7 @@ $ sfcc-ci code:list -i <instance> --json | jq '.data[] | select(.active) | .id' 
 
 ### Package and Deploy Code
 
-Assuming, you are in the project root, run:
+Assuming, you are in the project root and you have B2C Commerce cartridges under subfolder `/cartridges`, run:
 
 ```
 # Package locally
