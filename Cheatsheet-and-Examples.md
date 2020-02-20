@@ -1,5 +1,3 @@
-# Cheatsheet and Examples
-
 This document provides useful example commands for the Commerce Cloud CLI. The CLI can be downloaded from https://github.com/SalesforceCommerceCloud/sfcc-ci.
 
 Steps to get access to this Github repo are described at https://xchange.demandware.com/docs/DOC-48237.
