@@ -126,7 +126,9 @@ $ cat new_users.txt | while read email first last ; do sfcc-ci user:create --org
 
 To get details of the local user on a B2C Commerce instance run:
 
-`$ sfcc-ci user:list --instance my-instance.demandware.net --login <login>`
+```
+$ sfcc-ci user:list --instance my-instance.demandware.net --login <login>
+```
 
 * `<login>` is the login name of the user
 
