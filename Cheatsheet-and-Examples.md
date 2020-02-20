@@ -1,4 +1,4 @@
-# SFCC CLI - Cheatsheet
+# Cheatsheet and Examples
 
 This document provides useful example commands for the Commerce Cloud CLI. The CLI can be downloaded from https://github.com/SalesforceCommerceCloud/sfcc-ci.
 
