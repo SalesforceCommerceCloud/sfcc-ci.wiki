@@ -1,1 +1,1 @@
-Welcome to the sfcc-ci wiki!
+Please checkout [Cheatsheet and Examples](https://github.com/SalesforceCommerceCloud/sfcc-ci/wiki/Cheatsheet-and-Examples) for more complex use cases and examples.
