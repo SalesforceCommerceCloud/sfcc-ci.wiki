@@ -1,6 +1,4 @@
-This document provides useful example commands for the Commerce Cloud CLI. The CLI can be downloaded from https://github.com/SalesforceCommerceCloud/sfcc-ci.
-
-Steps to get access to this Github repo are described at https://xchange.demandware.com/docs/DOC-48237.
+This document provides useful example commands for the Commerce Cloud CLI. The latest release of the CLI can be downloaded at https://github.com/SalesforceCommerceCloud/sfcc-ci/releases.
 
 Steps for installation see [Installation Instructions](https://github.com/SalesforceCommerceCloud/sfcc-ci#installation-instructions).
 
