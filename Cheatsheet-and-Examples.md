@@ -147,11 +147,12 @@ $ sfcc-ci user:create --instance my-instance.demandware.net --login <login> --us
 To create a new local user on a B2C Commerce instance who uses Account Manager to authenticate run:
 
 ```
-$ sfcc-ci user:create --instance my-instance.demandware.net --login <email> --user '{"external_id":"<user_id>"}'
+$ sfcc-ci user:create --instance my-instance.demandware.net --login <email> --user '{"external_id":"<user_id>",  "email": "<email>", "last_name": "<last>"}'
 ```
 
-* <email> is the email address (user name) of the user in Account Manager
-* <user_id> is the id of the user in Account Manager
+* `<email>` is the email address (user name) of the user in Account Manager
+* `<user_id>` is the id of the user in Account Manager
+* `<last>` is the last name of the user
 
 ### Roles Assignment
 
