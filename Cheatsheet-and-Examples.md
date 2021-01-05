@@ -227,7 +227,7 @@ Query duplicate email aliases from all Account Manager users
 $ sfcc-ci user:list --json -c 2500 | jq '.content[].mail' -r | awk -F\@ '{print $1}' | sort --ignore-case | uniq -i -c | sort -r | grep -v '  1'
 ```
 
-Finding all users with Business Manager Administrator role on a B2C Commerce instance <realm>_<env>:
+Finding all users with Business Manager Administrator role on a B2C Commerce instance `<realm>_<env>`:
 
 ```
 $ sfcc-ci user:list --json -c 2500 | jq '[ .content[] | select(.roleTenantFilterMap["ECOM_ADMIN"] | contains("<realm>_<env>")) ]'
@@ -238,4 +238,12 @@ List users with only their email and user state:
 ```
 $ sfcc-ci user:list --json | jq '[ .content[] | with_entries(select([.key] | inside(["mail","userState"]))) ]‘
 ```
+
+List users invited from other orgs into an org (`my_org`) having the Account Administrator role:
+
+```
+$ sfcc-ci user:list --org 'my_org' --role account-admin --json | jq '[ .content[] | select(.primaryOrganization != "my_org_id") ]'
+```
+
+(while `my_org` is the human readable name of the org, `my_org_id` is the UUID of the org. You can learn about the org UUID, by using the command `sfcc-ci org:list`)
 
