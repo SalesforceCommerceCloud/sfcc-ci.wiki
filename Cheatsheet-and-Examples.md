@@ -236,7 +236,7 @@ $ sfcc-ci user:list --json -c 2500 | jq '[ .content[] | select(.roleTenantFilter
 List users with only their email and user state:
 
 ```
-$ sfcc-ci user:list --json | jq '[ .content[] | with_entries(select([.key] | inside(["mail","userState"]))) ]‘
+$ sfcc-ci user:list --json | jq '[ .content[] | with_entries(select([.key] | inside(["mail","userState"]))) ]'
 ```
 
 List users invited from other orgs into an org (`my_org`) having the Account Administrator role:
