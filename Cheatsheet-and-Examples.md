@@ -2,9 +2,9 @@ This document provides useful example commands for the Commerce Cloud CLI. The l
 
 Steps for installation see [Installation Instructions](https://github.com/SalesforceCommerceCloud/sfcc-ci#installation-instructions).
 
-## Working with B2C On-Demand Developer Sandboxes
+# Working with B2C On-Demand Developer Sandboxes
 
-### Create a New Sandbox
+## Create a New Sandbox
 
 ```
 $ sfcc-ci sandbox:create --realm <tenant> --sync
@@ -12,7 +12,7 @@ $ sfcc-ci sandbox:create --realm <tenant> --sync
 
 * `<tenant>` is the customer specific tenant identifier (aka realm)
 
-### Grant a User access to a sandbox
+## Grant a User access to a sandbox
 
 ```
 $ sfcc-ci role:grant --login <user> --role bm-admin --scope <tenant>_<sbx>
@@ -23,27 +23,27 @@ $ sfcc-ci role:grant --login <user> --role ocapi-explorer-debug-user --scope <te
 * `<user>` is the Account Manager user to grant access
 * `<tenant>` is the customer specific tenant identifier (aka realm)
 
-### Find the most recently created Sandbox
+## Find the most recently created Sandbox
 
 ```
 $ sfcc-ci sandbox:list --json | jq '. | max_by(.createdAt)
 ```
 
-### Restart a Sandbox
+## Restart a Sandbox
 
 ```
 $ sfcc-ci sandbox:restart --sandbox <sandbox>
 ```
 
-### Get number of unused sandboxes
+## Get number of unused sandboxes
 
 ```
 $ sfcc-ci sandbox:realm:list --realm <tenant> --json | jq '.configuration.sandbox.totalNumberOfSandboxes - .usage.activeSandboxes'
 ```
 
-## Working with Code
+# Working with Code
 
-### Get active code version from an instance
+## Get active code version from an instance
 
 ```
 $ sfcc-ci code:list -i <instance> --json | jq '.data[] | select(.active) | .id' -r
@@ -51,7 +51,7 @@ $ sfcc-ci code:list -i <instance> --json | jq '.data[] | select(.active) | .id' 
 
 * <instance> is the B2C Commerce instance
 
-### Package and Deploy Code
+## Package and Deploy Code
 
 Assuming, you are in the project root and you have B2C Commerce cartridges under subfolder `/cartridges`, run:
 
@@ -67,9 +67,9 @@ $ sfcc-ci code:deploy tmp/code.zip -i <instance>
 $ sfcc-ci code:activate code -i <instance>
 ```
 
-## Working with Jobs
+# Working with Jobs
 
-### Run a Job and Wait for it to finish
+## Run a Job and Wait for it to finish
 
 ```
 $ sfcc-ci job:run <job> --instance <instance> --sync --json | jq '.execution_status' -r
@@ -78,11 +78,11 @@ $ sfcc-ci job:run <job> --instance <instance> --sync --json | jq '.execution_sta
 * `<job>` is the job to run
 * `<instance>` is the B2C Commerce instance
 
-## Working with Users
+# Working with Users
 
 The commands below require special permission in Account Manager. Your user has to have role account-admin in order to run the commands.
 
-### Create a New User
+## Create a New User
 
 To create a new user in Account Manager for your org run:
 
@@ -95,7 +95,7 @@ $ sfcc-ci user:create --org <org> --login <email> --user '{"firstName":"<firstNa
 * `<firstName>` is the first name of the new user
 * `<lastName>` is the last name of the new user
 
-### Get User Details
+## Get User Details
 
 To get details of an Account Manager user run:
 
@@ -105,7 +105,7 @@ $ sfcc-ci user:list --login <email>
 
 * `<email>` is the email address of the user
 
-### Batch User Creation
+## Batch User Creation
 
 For batch user creation and assuming you have all users in a text file new_users.txt with email address, first name, last name (lines separated by \n and fields separated by \t) 
 
@@ -120,7 +120,7 @@ run:
 $ cat new_users.txt | while read email first last ; do sfcc-ci user:create --org <org> --login $email --user '{"firstName": "'$first'", "lastName": "'$last'"}' ; done
 ```
 
-### Local User Details
+## Local User Details
 
 To get details of the local user on a B2C Commerce instance run:
 
@@ -130,7 +130,7 @@ $ sfcc-ci user:list --instance my-instance.demandware.net --login <login>
 
 * `<login>` is the login name of the user
 
-### Local User Creation
+## Local User Creation
 
 To create a new local user on a B2C Commerce instance run:
 
@@ -154,7 +154,7 @@ $ sfcc-ci user:create --instance my-instance.demandware.net --login <email> --us
 * `<user_id>` is the id of the user in Account Manager
 * `<last>` is the last name of the user
 
-### Roles Assignment
+## Roles Assignment
 
 To grant a role to an Account Manager user run:
 
@@ -180,7 +180,7 @@ To revoke a role completely from an Account Manager user run:
 $ sfcc-ci role:revoke --login me@org --role bm-admin
 ```
 
-### Advanced QueryIng & Reporting
+## Advanced QueryIng & Reporting
 
 To batch report the number of Business Manager users on a B2C Commerce instance run:
 
@@ -246,6 +246,8 @@ $ sfcc-ci user:list --org 'my_org' --role account-admin --json | jq '[ .content[
 ```
 
 (while `my_org` is the human readable name of the org, `my_org_id` is the UUID of the org. You can learn about the org UUID, by using the command `sfcc-ci org:list`)
+
+### MFA adoption reports
 
 List users who are enabled for MFA (verifiers set):
 
