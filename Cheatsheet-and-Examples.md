@@ -247,3 +247,20 @@ $ sfcc-ci user:list --org 'my_org' --role account-admin --json | jq '[ .content[
 
 (while `my_org` is the human readable name of the org, `my_org_id` is the UUID of the org. You can learn about the org UUID, by using the command `sfcc-ci org:list`)
 
+List users who are enabled for MFA (verifiers set):
+
+```
+$ sfcc-ci user:list --json | jq '.content[] | select(.verifiers != [])
+```
+
+List users who are NOT enabled for MFA (verifiers not set, note that MFA verification may happen outside of Salesforce Account Manager in case a user is linked to a Salesforce user account via Salesforce Identity, in such a case the property linkedToSfIdentity is set to true):
+
+```
+$ sfcc-ci user:list --json | jq '.content[] | select(.verifiers != [])
+```
+
+incl. users who are not authenticating via Salesforce Identity:
+
+```
+$ sfcc-ci user:list --json | jq '.content[] | select(.verifiers != [] and .linkedToSfIdentity == false)
+```
