@@ -1,3 +1,3 @@
 * Please checkout [Cheatsheet and Examples](https://github.com/SalesforceCommerceCloud/sfcc-ci/wiki/Cheatsheet-and-Examples) for more complex use cases and examples.
 
-* [Deprecation of Resource Owner Password Credentials Grant](https://github.com/SalesforceCommerceCloud/sfcc-ci/wiki/Deprecation-of-Resource-Owner-Password-Credentials-Grant) describes what's needed to migrate to Client Credentials grant for automation purposes.
+* Page [Resource Owner Password Credentials Authentication Failure](https://github.com/SalesforceCommerceCloud/sfcc-ci/wiki/Resource-Owner-Password-Credentials-Authentication-Failure) describes what's needed to migrate to Client Credentials grant for automation purposes.
