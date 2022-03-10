@@ -6,7 +6,8 @@ If the scenario described below applies to you, this document is helpful for you
 
 * You made an authentication against Account Manager using API client credentials AND user credentials combined resulting in error _Error: Authentication failed: Resource owner authentication failed_
 
-Reason for this failure is, that the MFA verification method being used is TOTP (timed one time password) and not Salesforce Authenticator with push to you MFA device.
+Reason for this failure is, that the MFA verification method being used is TOTP (timed one time password) and not Salesforce Authenticator 
+App with push to your mobile device.
 
 ## Why would you do this?
 
@@ -18,7 +19,7 @@ _Error: Authentication failed: Resource owner authentication failed_
 
 There are two options on how to fix this issue:
 
-* You can either change your MFA verifier and move to Salesforce Authentication which supports push to your device. This however, does not necessarily support automation use cases or
+* You can either change your MFA verifier and move to Salesforce Authenticator App which supports push to your mobile device. This however, does not necessarily support automation use cases or
 * (Recommended, as it supports automation) move to an authentication with API client credentials only (described in detail below).
 
 To move from a combined authentication using API client credentials AND user credentials together to an authentication using only API client credentials the following steps are required:
