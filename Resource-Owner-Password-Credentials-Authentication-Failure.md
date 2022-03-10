@@ -18,7 +18,7 @@ _Error: Authentication failed: Resource owner authentication failed_
 
 There are two options on how to fix this issue:
 
-* You can either adjust your MFA settings and move to Salesforce Authentication which supports push to your device. This however, does not necessarily support automation use cases or
+* You can either change your MFA verifier and move to Salesforce Authentication which supports push to your device. This however, does not necessarily support automation use cases or
 * (Recommended, as it supports automation) move to an authentication with API client credentials only (described in detail below).
 
 To move from a combined authentication using API client credentials AND user credentials together to an authentication using only API client credentials the following steps are required:
