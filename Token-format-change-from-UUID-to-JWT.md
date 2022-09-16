@@ -15,3 +15,7 @@ For the CLI tool this means, that if you authenticate using `sfcc-ci auth:login 
 You can change the token format to JWT today, if you don't make Data API or WebDAV API calls to B2C Commerce instances or if the token was obtained through OAuth client_credentials grant only. 
 
 For the CLI tool this means, that if you authenticate using `sfcc-ci client:auth <client-id> <client-secret>` or you don't make use of commands such as `sfcc-ci code:deploy`, `sfcc-ci instance:upload` you can change the token format to JWT today.
+
+## What next?
+
+As mentioned in the Salesforce communication in August 2022, more details will be provided early next year (2023) on moving away from UUID access token format.
