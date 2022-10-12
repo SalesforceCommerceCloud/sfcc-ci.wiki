@@ -230,7 +230,7 @@ $ sfcc-ci user:list --json -c 2500 | jq '.content[].mail' -r | awk -F\@ '{print 
 Finding all users with Business Manager Administrator role on a B2C Commerce instance `<realm>_<env>`:
 
 ```
-$ sfcc-ci user:list --json -c 2500 | jq '[ .content[] | select(.roleTenantFilterMap["ECOM_ADMIN"] | contains("<realm>_<env>")) ]'
+$ sfcc-ci user:list --json -c 2500 | jq '[ .content[] | select(.roleTenantFilterMap["ECOM_ADMIN"] | index("<realm>_<env>")) ]'
 ```
 
 List users with only their email and user state:
