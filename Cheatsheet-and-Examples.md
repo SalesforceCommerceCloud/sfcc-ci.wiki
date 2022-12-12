@@ -180,7 +180,7 @@ To revoke a role completely from an Account Manager user run:
 $ sfcc-ci role:revoke --login me@org --role bm-admin
 ```
 
-## Advanced Querying & Reporting
+# Advanced User Querying & Reporting
 
 To batch report the number of Business Manager users on a B2C Commerce instance run:
 
@@ -247,7 +247,7 @@ $ sfcc-ci user:list --org 'my_org' --role account-admin --json | jq '[ .content[
 
 (while `my_org` is the human readable name of the org, `my_org_id` is the UUID of the org. You can learn about the org UUID, by using the command `sfcc-ci org:list`)
 
-### MFA adoption reports
+## MFA adoption reports
 
 List users who are enabled for MFA (verifiers set):
 
