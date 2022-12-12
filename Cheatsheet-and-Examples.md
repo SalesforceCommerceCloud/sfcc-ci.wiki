@@ -267,7 +267,7 @@ incl. users who are not authenticating via Salesforce Identity:
 $ sfcc-ci user:list --json | jq '.content[] | select(.verifiers == [] and .linkedToSfIdentity == false)'
 ```
 
-# Auditing
+# Working with Audit Logs
 
 Fetch audit logs for changes made to a user:
 
