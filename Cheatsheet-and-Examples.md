@@ -180,7 +180,7 @@ To revoke a role completely from an Account Manager user run:
 $ sfcc-ci role:revoke --login me@org --role bm-admin
 ```
 
-## Advanced QueryIng & Reporting
+## Advanced Querying & Reporting
 
 To batch report the number of Business Manager users on a B2C Commerce instance run:
 
@@ -265,4 +265,24 @@ incl. users who are not authenticating via Salesforce Identity:
 
 ```
 $ sfcc-ci user:list --json | jq '.content[] | select(.verifiers == [] and .linkedToSfIdentity == false)'
+```
+
+## Auditing
+
+Fetch audit logs for changes made to a user:
+
+```
+$ sfcc-ci user:list --login someone@org --auditlogs
+```
+
+Fetch a user's creation date:
+
+```
+$ sfcc-ci user:list --login someone@org --auditlogs --json | jq '.content[] | select(.eventType == "USER_CREATED")'
+```
+
+Fetch audit logs for changes made to organization configuration:
+
+```
+$ sfcc-ci org:list --org myorg --auditlogs
 ```
