@@ -18,4 +18,4 @@ For the CLI tool this means, that if you authenticate using `sfcc-ci client:auth
 
 ## What next?
 
-As mentioned in the Salesforce communication in August 2022, more details will be provided early next year (2023) on moving away from UUID access token format.
+As mentioned in the Salesforce communication in August 2022, more details will be provided early 2023 on moving away from UUID access token format.
