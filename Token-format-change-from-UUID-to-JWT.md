@@ -31,7 +31,7 @@ For the CLI tool this means, that if you authenticate using `sfcc-ci auth:login 
 
 1. The user who authenticates has to be Business Manager Admin and the `BM_ADMIN` role with the tenant (B2C Commerce Instance) must be granted to the user.
 2. The tenant filter must not be "All Sandboxes" (`<yourrealm>_sbx`), as this filter type is currently not supported. If you work with On-Demand Sandboxes you have to grant the concrete tenant filter of that sandbox to the user, e.g. `<yourrealm>_001`. This is a defect on platform side, tracked already and being worked on.
-3. You have to log in once into Business Manager on that B2C Commerce Instance for which you execute the commands on. This is being tracked and subject to be optimized (so that you don't have to log in anymore beforehand) as it can block productively hugely when working with lots of sandboxes, e.g. set up of multiple sandboxes, e.g to prep and deploy code etc. for a dev team
+3. You have to log in once into Business Manager on that B2C Commerce Instance before you execute the commands. This will be optimized (so that you don’t have to log in anymore beforehand) as it can block productively hugely when working with lots of sandboxes, e.g. set up of multiple sandboxes, e.g to prep and deploy code etc. for a dev team
 
 ## What next?
 
