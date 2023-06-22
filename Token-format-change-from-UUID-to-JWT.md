@@ -32,6 +32,6 @@ If you authenticate a user and if you use the CLI to work with Salesforce B2C Co
 
 In this case please check if the user who authenticates has the permission to run the activities on the B2C Commerce Instance you work with. The user who authenticates has to be Business Manager Admin and the `BM_ADMIN` role with the tenant (B2C Commerce Instance) must be granted to the user.
 
-If you work with PIG instances (production, staging, development) then you must have logged in to Business Manager at least once for the CLI commands to work.
+If you work with PIG instances (production, staging, development) then you must have logged in to Business Manager at least once for the CLI commands with that PIG instance to work.
 
 If you work with on-demand sandboxes (ODS) the user does not have to log into Business Manager before the CLI commands to work. This is intentional as it helps to work more effectively when managing lots of sandboxes for dev teams.
