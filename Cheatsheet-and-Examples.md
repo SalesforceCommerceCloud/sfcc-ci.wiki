@@ -247,6 +247,13 @@ $ sfcc-ci user:list --org 'my_org' --role account-admin --json | jq '[ .content[
 
 (while `my_org` is the human readable name of the org, `my_org_id` is the UUID of the org. You can learn about the org UUID, by using the command `sfcc-ci org:list`)
 
+Find all users created within a given date time range (given two date times):
+
+```
+$ sfcc-ci user:list --org 'my_org' --json | jq '.content[] | select(.createdAt > "YYYY-MM-DDTHH:ii:ssZ" and .createdAt < "YYYY-MM-DDTHH:ii:ssZ")'
+```
+(YYYY-MM-DDTHH:ii:ssZ is the date time in Zulu/GMT time, e.g. 2023-10-27T08:26:00Z for Oct 26, 2023 8:26:00 am GMT)
+
 ## MFA adoption reports
 
 List users who are enabled for MFA (verifiers set):
